@@ -123,29 +123,37 @@ const CHANNELS = [
   {key:"客户", name:"客户管理"},
 ];
 
-/* ====== 报表与看板清单（改这里即可） ======
-   num = 左侧显示编号；sec = 可选分组标题（留空则直接挂在一级目录下）
-   url:"#" 为占位待填；todo:true 标「待开发」            */
+/* ====== 报表与看板清单（改这里即可 · 依据《领导驾驶舱.xlsx》目录表） ======
+   num = 左侧显示编号；sec = 二级目录（分组标题）
+   url:"#" 为占位待填；todo:true 标「待上线/待开发」；cycle = 数据更新周期      */
 const REPORTS = [
-  /* —— 运营管理 —— */
-  {cat:"运营", num:"1.1", title:"销售周报看板",           url:"https://saas.yonghongtech.com/s/3evfBa"},
-  {cat:"运营", num:"1.2", title:"零售渠道扣点看板", url:"https://app75554.eapps.dingtalkcloud.com/decision/shared/0s6bjc79k5tbp"},
-  {cat:"运营", num:"1.3", title:"渠道销售数据趋势（TOC）", url:"https://work.jiushuyun.com/decision/shared/0r8rtznye0a6t"},
-  {cat:"运营", num:"1.4", title:"已成交客户销货单查询",     url:"https://work.jiushuyun.com/decision/shared/0r4tsnzn965b3"},
-  {cat:"运营", num:"1.5", title:"全部客户销货单查询",       url:"https://work.jiushuyun.com/decision/shared/0r56rfxq0xxyk"},
+  /* —— 运营管理 · 渠道销售 —— */
+  {cat:"运营", sec:"渠道销售", num:"1.1", title:"销售周报看板",           url:"https://saas.yonghongtech.com/s/3evfBa", cycle:"每周六更新上周数据"},
+  {cat:"运营", sec:"渠道销售", num:"1.2", title:"零售渠道扣点看板",       url:"https://app75554.eapps.dingtalkcloud.com/decision/shared/0s6bjc79k5tbp", cycle:"每日同步"},
+  {cat:"运营", sec:"渠道销售", num:"1.3", title:"渠道销售数据趋势（TOC）", url:"https://work.jiushuyun.com/decision/shared/0r8rtznye0a6t", cycle:"每月初更新上月数据"},
+  {cat:"运营", sec:"渠道销售", num:"1.4", title:"已成交客户销货单查询",   url:"https://work.jiushuyun.com/decision/shared/0r4tsnzn965b3", cycle:"每月初更新上月数据"},
+  {cat:"运营", sec:"渠道销售", num:"1.5", title:"全部客户销货单查询",     url:"https://work.jiushuyun.com/decision/shared/0r56rfxq0xxyk", cycle:"每月初更新上月数据"},
 
-  /* —— 运营管理 · 路演及费用 —— */
-  {cat:"运营", num:"2.1", sec:"路演及费用", title:"促销员薪资汇总看板", url:"#", todo:true},
-  {cat:"运营", num:"2.2", sec:"路演及费用", title:"渠道费用看板",       url:"#", todo:true},
-  {cat:"运营", num:"2.3", sec:"路演及费用", title:"盒马路演分析",       url:"https://work.jiushuyun.com/decision/shared/0rfh99a8jedaf"},
-  {cat:"运营", num:"2.4", sec:"路演及费用", title:"永辉路演分析",       url:"https://work.jiushuyun.com/decision/shared/0rfv07xbs1kh4"},
-  {cat:"运营", num:"2.5", sec:"路演及费用", title:"小象路演分析",       url:"https://work.jiushuyun.com/decision/shared/0ry9ykjf1n28m"},
-  {cat:"运营", num:"2.6", sec:"路演及费用", title:"传统路演分析",       url:"https://work.jiushuyun.com/decision/shared/0ry9xyx5zgb3g"},
+  /* —— 运营管理 · 路演费用 —— */
+  {cat:"运营", sec:"路演费用", num:"2.1", title:"促销员薪资汇总看板", url:"#", status:"待开发", todo:true},
+
+  /* —— 运营管理 · 零售目标达成 —— */
+  {cat:"运营", sec:"零售目标达成", num:"2.2", title:"渠道费用看板", url:"#", status:"待上线", todo:true},
+
+  /* —— 运营管理 · 路演费比 —— */
+  {cat:"运营", sec:"路演费比", num:"2.4", title:"各渠道路演费用查询", url:"https://app75554.eapps.dingtalkcloud.com/decision/shared/0se2ekmc0bj62", cycle:"每周三更新上周数据"},
+  {cat:"运营", sec:"路演费比", num:"2.5", title:"盒马路演分析",       url:"https://work.jiushuyun.com/decision/shared/0rfh99a8jedaf", cycle:"每周三更新上周数据"},
+  {cat:"运营", sec:"路演费比", num:"2.6", title:"永辉路演分析",       url:"https://work.jiushuyun.com/decision/shared/0rfv07xbs1kh4", cycle:"每周三更新上周数据"},
+  {cat:"运营", sec:"路演费比", num:"2.7", title:"小象路演分析",       url:"https://work.jiushuyun.com/decision/shared/0ry9ykjf1n28m", cycle:"每周三更新上周数据"},
+  {cat:"运营", sec:"路演费比", num:"2.8", title:"传统路演分析",       url:"https://work.jiushuyun.com/decision/shared/0ry9xyx5zgb3g", cycle:"每周三更新上周数据"},
+
+  /* —— 运营管理 · 零售产品 —— */
+  {cat:"运营", sec:"零售产品", num:"2.9", title:"零售产品清单查询", url:"https://app75554.eapps.dingtalkcloud.com/decision/shared/0sdsktmevjtd6", cycle:"每年更新"},
 
   /* —— 客户管理 —— */
-  {cat:"客户", num:"3.1", title:"商机分析看板",     url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5725"},
-  {cat:"客户", num:"3.2", title:"客户分析看板",     url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5727"},
-  {cat:"客户", num:"3.3", title:"商机最新进度查询", url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5752"},
+  {cat:"客户", sec:"商机分析", num:"3.1", title:"商机分析看板",     url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5725", cycle:"实时更新"},
+  {cat:"客户", sec:"客户分析", num:"3.2", title:"客户分析看板",     url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5727", cycle:"实时更新"},
+  {cat:"客户", sec:"商机查询", num:"3.3", title:"商机最新进度查询", url:"https://t8ddwiwj15.jiandaoyun.com/dash/6a2a61cea195efacc5df5752", cycle:"实时更新"},
 ];
 
 /* ====== 左侧目录树（竖向展开） ====== */
@@ -157,7 +165,7 @@ let selId = null;
 
 function leafHtml(r){
   if(r.todo){
-    return `<div class="nav-item leaf todo"><span class="num">${r.num}</span><span class="tw">${r.title}</span><span class="badge">待开发</span></div>`;
+    return `<div class="nav-item leaf todo"><span class="num">${r.num}</span><span class="tw">${r.title}</span><span class="badge">${r.status||'待开发'}</span></div>`;
   }
   const active = selId===r.id ? " active" : "";
   return `<div class="nav-item leaf${active}" onclick="openReport(${r.id})"><span class="num">${r.num}</span><span class="tw">${r.title}</span><span class="ar">›</span></div>`;
@@ -175,18 +183,18 @@ function openReport(id){
   if(r.todo){
     main.innerHTML = `<div class="frame-tip"><div class="e">🚧</div>
       <div class="t">${r.num} ${r.title}</div>
-      <div>该看板尚未开发，暂不可查看。</div></div>`;
+      <div>该看板${r.status||'尚未开发'}，暂不可查看。</div></div>`;
     return;
   }
   main.innerHTML = `<div class="frame-bar">
       <div><div class="fb-t">${r.num} ${r.title}</div>
-      <div class="fb-sub">如内嵌受限，可点击右上角在新窗口打开</div></div>
+      <div class="fb-sub">${r.cycle?('数据更新：'+r.cycle+' · '):''}如内嵌受限，可点击右上角在新窗口打开</div></div>
       <a class="fb-new" href="${r.url}" target="_blank" rel="noopener">↗ 新窗口打开</a>
     </div>
     <iframe class="frame" src="${r.url}" referrerpolicy="no-referrer" loading="lazy" allow="fullscreen"></iframe>`;
 }
 
-/* 运营管理下：1.1–1.5 直接挂；2.1–2.6 归入「路演及费用」分组（由 sec 控制） */
+/* 左侧目录树：按 Excel 的「一级目录(cat) → 二级目录(sec) → 报表(num/title)」三级展开 */
 function buildNav(){
   let html = "";
   CHANNELS.forEach((c)=>{
